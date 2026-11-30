@@ -1,0 +1,554 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\title{Strict monotonicity of the spin scores in the equally spaced\\ three-angle precession protocol}
+\author{Yi Yu\\ New York University}
+\date{30 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the equally spaced three-angle variant of Tsirelson's precession protocol on a spin-\(j\) system, Zaw and Scarani conjectured (their Eq.~(35)) that the maximal score is nondecreasing along \(j=3n\) and nonincreasing along \(j=3n+3/2\). We prove both statements in strict form. The score operator is reduced exactly to three signed Cauchy matrices, one per residue of \(j-m_z\) modulo \(3\), and the residue-zero block is shown to dominate. In the integer branch a residue-theorem identity represents the folded Gram matrix as \(I/9\) plus a positive Laplace-kernel matrix, and an entrywise comparison of consecutive Gram matrices gives strict increase for every \(n\ge0\) without computation. In the half-integer branch the shifted Gram matrix is an integral operator with positive kernels. A Perron-vector pairing with explicit constants proves strict decrease for \(n\ge10000\), and a rigorous exact-arithmetic certificate covers \(0\le n<10000\). The certificate is supplied with replay code and was replayed with two different rigorous arithmetic methods (exact integers and Arb ball arithmetic).
+\end{abstract}
+
+\section{Introduction and statement}
+
+Tsirelson's precession protocol tests a uniformly precessing system by asking whether a coordinate is positive at one of several equally spaced times \cite{Tsirelson06}. For a classical description the success probability for three equally spaced angles is bounded by \(2/3\), while quantum states of a harmonic oscillator reach a strictly larger score \cite{Tsirelson06,ZawScarani25}. The protocol has been extended to spin systems and other precessing systems \cite{ZawAwLasmarScarani22}, and Zaw and Scarani \cite{ZawScarani25} classified all three-angle variants and related the maximal scores to wedge integrals of Wigner functions.
+
+Let \(J_x,J_y,J_z\) be the spin-\(j\) angular momentum operators (\(\hbar=1\)) on \(\mathbb C^{2j+1}\). Set
+\[
+R_k=e^{-2\pi \mathrm i k J_z/3},\qquad
+Q_j=\frac13\sum_{k=0}^2R_k\Theta(J_x)R_k^*,\qquad
+p(j)=\lambda_{\max}(Q_j),
+\]
+where \(\Theta(t)=(1+\operatorname{sgn}t)/2\) with \(\operatorname{sgn}0=0\). Thus \(p(j)\) is the maximal score of the equally spaced three-angle protocol in spin \(j\) \cite[\S II.5--II.6]{ZawScarani25}. Zaw and Scarani conjectured \cite[Eq.~(35)]{ZawScarani25}, on the basis of numerical evaluations, that for all integers \(0\le n\le n'\)
+\[
+p(3n)\le p(3n'),\qquad p(3n+3/2)\ge p(3n'+3/2).
+\]
+We prove the strict version.
+
+\begin{theorem}\label{thm:main}
+For all integers \(0\le n<n'\),
+\begin{equation}
+p(3n)<p(3n'),\qquad p(3n+3/2)>p(3n'+3/2).
+\end{equation}
+\end{theorem}
+
+The proof of the integer branch (Section~3) is analytic for all \(n\ge0\). The proof of the half-integer branch combines an analytic argument for \(n\ge10000\) (Section~5) with a rigorous finite computation for \(0\le n<10000\) (Section~6). Section~2 gives the exact reduction to Cauchy matrices and the dominance of the residue-zero block, and Section~4 represents the half-integer Gram matrix as a positive integral operator. Section~7 collects remarks and open problems. The ancillary files listed in Section~8 reproduce every computational step. Equation numbers \((1)\)--\((22)\) are used throughout; unnumbered displays are auxiliary.
+
+\paragraph{Notation.} \(c_m=\binom{2m}{m}4^{-m}\) for integers \(m\ge0\), and \(c(x)=\Gamma(x+1/2)/(\sqrt\pi\,\Gamma(x+1))\) for real \(x>-1/2\), so that \(c(m)=c_m\). The spectral norm is \(\|\cdot\|_2\). For a finite real matrix, the Perron--Frobenius theorem \cite{HornJohnson} is used in the form: an entrywise positive matrix has a simple largest eigenvalue with an entrywise positive eigenvector, unique up to scaling, and no other eigenvalue has a nonnegative eigenvector.
+
+\section{Spin reduction and the residue blocks}
+
+Write \(N=2j\) and use the \(J_z\) eigenbasis indexed by the coordinate \(x=j-m_z\in\{0,\ldots,N\}\).
+
+The residue decomposition and the matrix elements of
+\(\operatorname{sgn}(J_x)\) are given in
+\cite[Apps.~A--B, especially Eq.~(B1)]{ZawAwLasmarScarani22}.
+Lemma~\ref{lem:blocks} rewrites these ingredients in the signed
+Cauchy form used below; a self-contained derivation is included.
+
+\begin{lemma}\label{lem:blocks}
+Conjugation by the diagonal unitary of signs \((-1)^{\lfloor x/2\rfloor}\) brings the twirled operator \(\frac13\sum_kR_k\operatorname{sgn}(J_x)R_k^*\) to the direct sum, over the residues \(r=0,1,2\) of \(x\) modulo \(3\), of the blocks \(\bigl(\begin{smallmatrix}0&C_r\\ C_r^T&0\end{smallmatrix}\bigr)\). Here \(C_r\) has rows indexed by even \(x=2a\equiv r\), columns indexed by odd \(y=2b+1\equiv r \pmod 3\), and entries
+\begin{equation}
+ (C_r)_{a,b}=\frac{\sqrt{V_aW_b}}{2b+1-2a},\qquad
+ \begin{array}{c|cc}
+ N & V_a & W_b\\ \hline
+ 2m & c_a c_{m-a} & (2b+1)(2m-2b-1)c_b c_{m-b-1}\\
+ 2m+1 & (2m+1-2a)c_a c_{m-a} & (2b+1)c_b c_{m-b}.
+ \end{array}
+\end{equation}
+Consequently \(2p(j)-1=\max_r\|C_r\|_2\) (with the norm of an empty block equal to \(0\)), and the full even-to-odd matrix with entries \(\sqrt{V_aW_b}/(2b+1-2a)\) is a contraction.
+\end{lemma}
+
+\begin{proof}
+Since \(R_k\) is diagonal with entries \(e^{-2\pi\mathrm i k(j-x)/3}\), averaging over \(k\) keeps exactly the matrix entries of \(\operatorname{sgn}(J_x)\) with \(x\equiv y\pmod3\). The rotation \(e^{-\mathrm i\pi J_z}\) maps \(J_x\) to \(-J_x\), so \(\operatorname{sgn}(J_x)_{xy}=(-1)^{x-y+1}\operatorname{sgn}(J_x)_{xy}\), and entries with \(x\equiv y\pmod 2\) vanish. It remains to compute the even--odd entries.
+
+Realize the spin as the symmetric subspace of \(N\) qubits. Let \(|k\rangle_x\) be the normalized \(J_x\) eigenvector with \(k\) qubits in the \(-\) state (\(J_x\)-eigenvalue \(j-k\)). Expanding \(|+\rangle^{\otimes(N-k)}|-\rangle^{\otimes k}\), symmetrizing, and normalizing gives the real orthogonal change of basis
+\[
+ U_{x,k}=\langle x|k\rangle_x=2^{-N/2}\sqrt{\binom Nk\Big/\binom Nx}\;
+ [t^x](1+t)^{N-k}(1-t)^k ,
+\]
+where \([t^x]\) denotes the coefficient of \(t^x\). Replacing \(t\) by \(-t\) shows \(U_{x,N-k}=(-1)^xU_{x,k}\). In the \(J_x\) eigenbasis, \(J_z\) is tridiagonal with positive entries \(\sqrt{(k+1)(N-k)}/2\) between \(k\) and \(k+1\), because each \(\sigma_z/2\) maps \(|\pm\rangle\) to \(|\mp\rangle/2\), and \(\operatorname{sgn}(J_x)=\operatorname{diag}(s_k)\) with \(s_k=\operatorname{sgn}(j-k)\). Hence \([J_z,\operatorname{sgn}(J_x)]_{kl}=(J_z)_{kl}(s_l-s_k)\) is supported on the links where \(s\) changes. In the \(J_z\) basis, \([J_z,\operatorname{sgn}(J_x)]_{xy}=(y-x)\operatorname{sgn}(J_x)_{xy}\), because \(m_z=j-x\).
+
+For \(N=2m+1\) the only link is \((m,m+1)\), where \(s\) jumps by \(2\) and \((J_z)_{m,m+1}=(m+1)/2\). With \(U_{x,m+1}=(-1)^xU_{x,m}\), the commutator entry for even \(x\) and odd \(y\) is \(2(m+1)U_{x,m}U_{y,m}\). The polynomial \((1+t)(1-t^2)^m\) gives \([t^{2a}]=(-1)^a\binom ma\) and \([t^{2b+1}]=(-1)^b\binom mb\). For \(N=2m>0\) the links are \((m-1,m)\) and \((m,m+1)\), each with jump \(1\) and \(J_z\)-entry \(\sqrt{m(m+1)}/2\). Since \(U_{x,m}\) vanishes at odd \(x\) (its polynomial is \((1-t^2)^m\)) and \(U_{y,m+1}=-U_{y,m-1}\) at odd \(y\), the even--odd commutator entry is \(\sqrt{m(m+1)}\,U_{x,m}U_{y,m-1}\), where \((1+t)^2(1-t^2)^{m-1}\) gives \([t^{2b+1}]=2(-1)^b\binom{m-1}b\). In both cases, writing the binomial quotients through \(c_a=\binom{2a}a4^{-a}\), one finds \(U_{2a,\cdot}^2\propto V_a\) and \(U_{2b+1,\cdot}^2\propto W_b\), and the product of all constants equals one. (For \(N=2m+1\): \(2(m+1)2^{-N}\binom{2m+1}m\frac{m!^2}{(2m+1)!}4^m=1\); for \(N=2m\) the analogous product is \(\sqrt{m(m+1)}\sqrt{(m-1)!/(m+1)!}=1\).) The signs of the entries are \((-1)^{a+b}\operatorname{sgn}(2b+1-2a)\) up to a global sign, and \((-1)^{a+b}\) is removed by the stated gauge. This proves (2).
+
+Each block \(\bigl(\begin{smallmatrix}0&C\\ C^T&0\end{smallmatrix}\bigr)\) has spectrum \(\pm\) the singular values of \(C\) (and zeros), so its largest eigenvalue is \(\|C\|_2\). Since \(Q_j=\frac12(I+\frac13\sum_kR_k\operatorname{sgn}(J_x)R_k^*)\), we get \(2p(j)-1=\max_r\|C_r\|_2\). The unfiltered even--odd matrix is a gauged submatrix of \(\operatorname{sgn}(J_x)\), which has norm at most \(1\).
+\end{proof}
+
+The rotation \(e^{-\mathrm i\pi J_x}\) commutes with \(\operatorname{sgn}(J_x)\) and maps \(x\mapsto N-x\). When \(3\mid N\) it interchanges the residues \(1\) and \(2\) (and, for odd \(N\), the parities of rows and columns), so \(\|C_1\|_2=\|C_2\|_2\) in both branches. Formula (2) and the identity \(2p(j)-1=\max_r\|C_r\|_2\) were also cross-checked numerically against a direct diagonalization of \(Q_j\) for \(2j\le60\) (ancillary script \texttt{check\_analytic.py}, part A).
+
+
+\subsection{Competing residues}\label{sec:competing}
+
+Define
+\[
+ \alpha(k)=c_{3k}/c_k,\quad \beta(k)=c_{3k+1}/c_k,\quad
+ \gamma(k)=c_{3k-1}/c_k\ (k\ge1),\quad
+ \delta(k)=\frac{6k+1}{6k+3}\alpha(k).
+\]
+For \(s=6k\), the recurrence \(c_{k+1}/c_k=(2k+1)/(2k+2)\) gives
+\[
+\begin{array}{c|c}
+ f & f(k+1)/f(k)-1\\ \hline
+ \alpha & -3/((s+2)(s+4))\\
+ \beta & 3/((s+4)(s+8))\\
+ \gamma & -(9s+6)/(s(s+2)(s+4))\\
+ \delta & (9s+33)/((s+2)(s+4)(s+9)).
+\end{array}
+\]
+In particular \(\alpha(k)\le5/8,\ \gamma(k)\le3/4\) for \(k\ge1\), and \(\beta,\delta\) increase to \(1/\sqrt3\) by Stirling's formula.
+
+In residue 1 use \(x=6i+4,\ y=6k+1\), and compare with \(x'=2i+2,\ y'=2k+1\) in spin \(n\) when \(N=6n\), and in spin \(n+1/2\) when \(N=6n+3\). The denominators in (2) differ by a factor of three. Denote the smaller-spin matrix, with its top even row deleted, by \(T\). Substitution in (2), using \((2t-1)c_{t-1}=2tc_t\), gives \(C_1=\operatorname{diag}(\sqrt A)\,T\,\operatorname{diag}(\sqrt B)/3\), with the following squared factors after absorbing the indicated powers of three.
+\[
+\begin{array}{c|c|c|c}
+ N&\text{index ranges}&\text{row factor}&\text{column factor}\\ \hline
+ 6n & 0\le i,k<n
+ & A_i=\gamma(i+1)\beta(n-i-1)& B_k/9=\delta(k)\alpha(n-k)\\
+ 6n+3 & 0\le i<n,\ 0\le k\le n
+ & A_i/3=\gamma(i+1)\alpha(n-i)& B_k/3=\delta(k)\beta(n-k).
+\end{array}
+\]
+The matrix \(T\) is a submatrix of the full even-to-odd matrix of Lemma~\ref{lem:blocks} for the smaller spin, so \(\|T\|_2\le1\). All arguments of \(\alpha\) and \(\gamma\) appearing explicitly in the table are at least \(1\), and \(\beta,\delta<1/\sqrt3\). For \(N=6n\) this gives \(A_i<(3/4)/\sqrt3\) and \(B_k<9(5/8)/\sqrt3\); for \(N=6n+3\) it gives \(A_i\le3(3/4)(5/8)\) and \(B_k<1\). In both cases
+\[
+ \|C_1\|_2^2=\|C_2\|_2^2\le\frac19\max_iA_i\max_kB_k<\frac{5}{32}.
+\]
+Empty blocks have norm zero. The factorization was verified in exact arithmetic for \(n\le12\) in both branches (\texttt{check\_analytic.py}, part B).
+
+\subsection{Positivity of the right Gram and folding at integer spin}
+
+In residue zero the even rows are \(x=6i\), \(i=0,\ldots,n\), and the odd columns are \(y=6t\) with \(t=b'+1/2\), \(b'\ge0\); the denominators in (2) are \(6(t-i)\). For \(N=6n\) the odd nodes are \(t=1/2,\ldots,n-1/2\); for \(N=6n+3\) there is one further node \(t=n+1/2\). The right Gram is \(C_0^TC_0\). Up to positive factors depending only on \(t\) and \(u\), its \((t,u)\) entry is
+\[
+ G(t,u)=\sum_{i=0}^n\frac{w_i f_i}{(t-i)(u-i)},\qquad w_i=c_i c_{n-i},
+\]
+where \(f_i=\alpha(i)\alpha(n-i)\) for \(N=6n\) and \(f_i=(2(n-i)+1)\alpha(i)\beta(n-i)\) for \(N=6n+3\) (this follows from (2) and the definitions of \(\alpha,\beta\)). The rational identity
+\begin{equation}
+ \sum_{i=0}^n\frac{w_i}{z-i}
+ =\frac{\prod_{b=0}^{n-1}(z-b-1/2)}{\prod_{i=0}^n(z-i)}
+\end{equation}
+holds because both sides are \(O(1/z)\) at infinity with simple poles at \(0,\ldots,n\), and the residue of the right side at \(z=i\) is \(\prod_b(i-b-\frac12)/\prod_{i'\ne i}(i-i')=c_ic_{n-i}\) (a direct binomial computation, checked exactly for \(n\le30\) in \texttt{check\_analytic.py}, part C).
+
+\begin{lemma}\label{lem:rightgram}
+For \(n\ge1\) the residue-zero right Gram matrix is entrywise positive in both branches.
+\end{lemma}
+
+\begin{proof}
+Diagonal entries are positive because the columns are nonzero. Let \(t<u\) be distinct nodes with \(u\le n-1/2\). By (3), \(\sum_iw_i/(t-i)=0\) at every internal node, hence also \(\sum_iw_i/((t-i)(u-i))=0\) and, writing \(i=t-(t-i)\), \(\sum_iw_i\ell(i)/((t-i)(u-i))=0\) for every affine function \(\ell\). Let \(i_1=t+1/2\le i_2=u-1/2\). If \((f_i)\) is strictly convex, choose \(\ell\) to be the secant through \((i_1,f_{i_1})\) and \((i_2,f_{i_2})\) (a supporting line at \(i_1\) if \(i_1=i_2\)). Then \(f_i-\ell(i)\le0\) for \(i_1\le i\le i_2\) and \(f_i-\ell(i)\ge0\) otherwise, with strict inequality at \(i=0<i_1\). The denominator \((t-i)(u-i)\) is negative exactly for \(i_1\le i\le i_2\). Therefore \(G(t,u)=\sum_iw_i(f_i-\ell(i))/((t-i)(u-i))\) is a sum of nonnegative terms, the term \(i=0\) being positive.
+
+Strict convexity holds in both branches. For \(N=6n\), the ratios \(\alpha(k+1)/\alpha(k)=1-3/((6k+2)(6k+4))\) increase strictly, so \(f_i\) is strictly log-convex and hence strictly convex. For \(N=6n+3\) put \(h(k)=(2k+1)\beta(k)\). It increases, and its forward second difference is
+\[
+ \Delta^2 h(k)=\frac{3(6k+35)\beta(k)}
+ {(6k+4)(6k+8)(6k+10)(6k+14)}>0.
+\]
+With \(a_i=\alpha(i)\) and \(b_i=h(n-i)\) both positive, decreasing and convex (\(a\) strictly), the identity \(\Delta^2(ab)_i=\Delta^2a_i\,b_{i+2}+2\Delta a_i\,\Delta b_{i+1}+a_i\Delta^2b_i\) shows that \(f_i=a_ib_i\) is strictly convex.
+
+Finally let \(u=n+1/2\) (half-integer branch). Cancelling \(u-i\) against \(2(n-i)+1=2(u-i)\) gives \(G(t,u)=2\sum_iw_ig_i/(t-i)\) with \(g_i=\alpha(i)\beta(n-i)\) strictly decreasing. For any constant \(\kappa\) strictly between \(g_{t+1/2}\) and \(g_{t-1/2}\), (3) gives \(G(t,u)=2\sum_iw_i(g_i-\kappa)/(t-i)\), and every summand is positive. If \(t=u=n+1/2\) the entry is a diagonal entry.
+\end{proof}
+
+At integer spin \(n\ge1\), the simultaneous reflection \(i\mapsto n-i\), \(t\mapsto n-t\) negates \(C_0\) (since \(V_{n-i}=V_i\), \(W_{n-t}=W_t\) and \((n-t)-(n-i)=i-t\)) and therefore commutes with the right Gram. By Lemma~\ref{lem:rightgram} and Perron--Frobenius, the top eigenvector of the right Gram is unique and positive, hence reflection-even, and its image under \(C_0\) is nonzero and reflection-odd. Thus the left Gram \(C_0C_0^T\), restricted to the orthonormal reflection-odd vectors \((e_i-e_{n-i})/\sqrt2\), \(i\in E_n=\{i\in\mathbb Z:0\le i<n/2\}\), has largest eigenvalue \(\|C_0\|_2^2\).
+
+
+\section{Strict comparison of the integer blocks}
+
+Write \(V_{n,i}=c_{3i}c_{3(n-i)}\), \(W_{n,t}=36t(n-t)c_{3t-1/2}c_{3(n-t)-1/2}\), and \(D_{n,i}(z)=(z-i)^{-1}-(z-n+i)^{-1}\). The folded left Gram is diagonally similar, by the square roots of the \(V_{n,i}\), to the rational matrix
+\begin{equation}
+ M_n(i,j)=\frac{V_{n,j}}{72}
+ \sum_{t=1/2,\ldots,n-1/2} W_{n,t}\,D_{n,i}(t)D_{n,j}(t),
+ \qquad i,j\in E_n ,
+\end{equation}
+where consecutive \(t\)'s differ by one. This follows by forming the normalized difference of rows \(i,n-i\) in (2).
+
+\subsection{Integer residue identity}
+
+Set \(r(z)=\Gamma(3z+1)/\Gamma(3z+1/2)\) and \(F(z)=\tan(\pi z)r(z)r(n-z)\). Its interior zeros at integers \(i\) have \(F'(i)=1/V_{n,i}\), and the interior half-integer poles have residues \(-W_{n,t}/4\), by the gamma recurrence. Reflection gives the meromorphic identity \(r(-a)=3a\cot(3\pi a)/r(a)\). The tangent zeros cancel the poles of \(r\) at exterior integers and its poles cancel the zeros of \(r\) at exterior half-integers. At \(z=-a\) for \(a=k+1/3,k+2/3\), \(k\ge0\), the remaining residues are respectively \(+\sqrt3\,a r(n+a)/[\pi r(a)]\) and its negative evaluated at the second point. The residues at \(n+a\) are equal by \(F(n-z)=-F(z)\).
+
+Integrate \(FD_{n,i}D_{n,j}\) over rectangles with real sides \(-m-1/12,n+m+1/12\) and imaginary sides \(\pm m\), \(m\) integral tending to infinity. The gamma ratio asymptotic in right half-planes and the reflection identity on left half-planes bound \(F=O(m)\) on the contour. The trigonometric factors there are bounded. Since \(D_{n,i}=O(m^{-2})\), the integral tends to zero. The exterior terms are absolutely summable, each \(O(a^{-3})\). The integer nodes contribute only for \(i=j\), when the pair \(i,n-i\) contributes \(2/V_{n,i}\). Using \(D_{n,i}(n+a)=D_{n,i}(-a)\) gives
+\begin{equation}
+\begin{aligned}
+ M_n(i,j)&=\delta_{ij}/9+\frac{\sqrt3}{9\pi}\mathcal A(P_n^{ij}),\\
+ \mathcal A(P)&=\sum_{k\ge0}\big[(k+1/3)P(k+1/3)-(k+2/3)P(k+2/3)\big],\\
+ P_n^{ij}(a)&=V_{n,j} Q_n(a)J_{n,i}(a)J_{n,j}(a),\\
+ Q_n(a)&=\frac{r(n+a)}{r(a)}=\prod_{k=1}^{3n}\left(1+\frac{1}{6a+2k-1}\right),\\
+ J_{n,i}(a)&=(a+i)^{-1}-(a+n-i)^{-1}.
+\end{aligned}
+\end{equation}
+(For the gamma-function identities and the ratio asymptotic see \cite[\S5]{DLMF}.)
+
+Write \(P\succeq_L0\) if \(P\) is the Laplace transform of a nonnegative measure on \([0,\infty)\) finite at each positive \(a\), and \(P\succeq_L Q\) if \(P-Q\succeq_L0\). Positive linear combinations and products preserve the class. For \(P\succeq_L0\) with \(P(a)=O(a^{-4})\), both series in \(\mathcal A\) are absolutely integrable against the transform measure, and there is no atom at zero. Summing the geometric series and differentiating gives the kernel
+\[
+ -\frac{d}{dt}\frac{e^{-t/3}-e^{-2t/3}}{1-e^{-t}}
+ =-\frac{d}{dt}\frac{1}{1+2\cosh(t/3)}>0\qquad(t>0).
+\]
+Thus \(\mathcal A(P)>0\) for nonzero \(P\) in this class. Every factor of \(Q_n\) is in the class, as is \(J_{n,i}\), with density \(e^{-it}-e^{-(n-i)t}\) (here \(i\) is the row index). Hence \(M_n\) is strictly positive.
+
+\subsection{Comparison and dominance}
+
+For \(i,j\in E_n\), abbreviate \(J_i=J_{n,i}\), \(J'_i=J_{n+1,i}\), and \(R=Q_{n+1}/Q_n\). The partial fractions of the three added factors are
+\[
+ R(a)=1+\sum_{\nu=1}^3\frac{A_\nu}{a+n+d_\nu},
+ \quad (d_1,d_2,d_3)=(1/6,1/2,5/6),\quad
+ (A_1,A_2,A_3)=(5/16,1/8,1/16).
+\]
+The weight ratio is \(V_{n,j}/V_{n+1,j}=R(-j)\), and \(J'_i-J_i=[(a+n-i)(a+n+1-i)]^{-1}\). Inserting these identities into (5) gives
+\begin{equation}
+\begin{aligned}
+ \frac{P_{n+1}^{ij}-P_n^{ij}}{V_{n+1,j}Q_n}
+ &=(RJ'_j-R(-j)J_j)J'_i+R(-j)J_j(J'_i-J_i),\\
+ RJ'_j-R(-j)J_j
+ &=\frac{1}{a+n-j}\left[\frac{R(a)}{a+n+1-j}
+ -(n-2j)\sum_\nu\frac{A_\nu}{(n-j+d_\nu)(a+n+d_\nu)}\right].
+\end{aligned}
+\end{equation}
+The second term on the upper line is a nonzero positive Laplace transform. For \(j\ge1\), \((a+n+1-j)^{-1}\succeq_L(a+n+d_\nu)^{-1}\) by comparison of exponential densities, and the sum of the coefficients \((n-2j)A_\nu/(n-j+d_\nu)\) is \(<1/2\). The bracket on the second line is then a positive Laplace transform.
+
+For \(i=j=0\), multiply that bracket by \(J'_0\). The density \(g(t)=1-e^{-(n+1)t}\), extended by zero to negative \(t\), is nondecreasing. For \(b\ge d>0\), the substitution \(v=bu\) in the left-hand convolution below proves
+\[
+ b\int_0^\infty g(t-u)e^{-bu}\,du
+ \ge d\int_0^\infty g(t-u)e^{-du}\,du .
+\]
+Thus \(J'_0/(a+n+1)\succeq_L [(n+d_\nu)/(n+1)] J'_0/(a+n+d_\nu)\). The coefficient sum after this comparison is \(\sum_\nu n(n+1)A_\nu/(n+d_\nu)^2<(n+1)/(2n)\le1\). This proves positivity in (6) for \(i=j=0\) as well. In each case \(P_{n+1}^{ij}-P_n^{ij}\) is a nonzero transform with \(O(a^{-4})\) decay, giving \(M_{n+1}(i,j)>M_n(i,j)\) by (5).
+
+For \(j=0<i\), apply the proved inequality at \((0,i)\). The positive correction \(M_n(i,j)-\delta_{ij}/9\) is a symmetric factor times \(V_{n,j}\). The weight ratio \(1/R(0)\ge1/R(-i)\) follows from the positive partial fractions. Therefore strict increase of the correction weighted by \(V_{n,i}\) implies strict increase when weighted by \(V_{n,0}\).
+
+Extend the positive right Perron vector of \(M_n\) by zero to \(E_{n+1}\). Its image under \(M_{n+1}\) strictly exceeds its product with \(\lambda_{\max}(M_n)\) in every component. Pairing with the positive left Perron vector of \(M_{n+1}\) proves strict increase of the top eigenvalue. At \(n=1\), (4) is the \(1\times1\) matrix \(5/32\). Consequently the residue-zero block strictly dominates the competing residues from \S{}2.1 for every \(n\ge1\), and \(p(3n)=(1+\sqrt{\lambda_{\max}(M_n)})/2\). The base comparison is \(p(0)=1/2<p(3)=(1+\sqrt{5/32})/2\), since \(Q_0=\Theta(0)=1/2\). This establishes the full integer order without a finite-prefix computation.
+
+\section{The half-integer Gram as a positive kernel}
+
+For \(j=3n+3/2\), put \(L=n+1/2\) and reverse the odd columns of the residue-zero block. With indices \(0\le i,j\le n\), this gives
+\begin{equation}
+ V_i=(6(n-i)+3)c_{3i}c_{3(n-i)+1}=\frac{2r(L-i)}{\pi r(i)},\qquad
+ S_n(i,j)=\frac{\sqrt{V_iV_j}}{6(L-i-j)},\qquad H_n=S_n^2-I/9.
+\end{equation}
+The equality of the reversed row and column weights follows from (2). For \(m=3n+1\), the squared norm of row zero is
+\begin{equation}
+ (S_n^2)_{00}=(2m+1)c_m\sum_{b=1,4,\ldots,m}\frac{c_b c_{m-b}}{2b+1}.
+\end{equation}
+It is \(>79/500>5/32\). Indeed, \((2m+1)c_m^2\) decreases to \(2/\pi\) by its ratio \((2m+3)(2m+1)/(2m+2)^2\) and Stirling's formula. Also \(c_{m-b}\ge c_m\). For \(n\ge19\) the twenty summands indexed below therefore give a lower bound \((7/11)\sum_{b=1,4,\ldots,58}c_b/(2b+1)>79/500\), using \(\pi<22/7\). For \(0\le n<19\) use (8) directly. For reproducibility, the finite arithmetic is given by the recurrence \(c_0=1,\ c_b=c_{b-1}(2b-1)/(2b)\) through \(b=58\). Multiplying the twenty-term lower bound by \(10^6\) and taking its floor gives \(158761\), and the minimum of the floors of \(10^6\) times (8) over \(m=1,4,\ldots,55\) is \(176715\).  This establishes strict residue-zero dominance and \(h_n:=\lambda_{\max}(H_n)>13/288=5/32-1/9\) at every half-integer index.
+
+\subsection{Exterior residues}
+
+Apply the residue theorem to \(F(z)/[(z-i)(z-j)]\), where \(F(z)=\tfrac12\tan(\pi z)r(z)/r(L-z)\). Its interior integer zeros have \(F'(i)=1/V_i\). Its poles at \(t=1/2,3/2,\ldots,L\) have residues \(-V_{L-t}/4\). To the left put \(z=-a\). The factors \(\tan(\pi a)\cot(3\pi a)\) cancel at integral and half-integral pole candidates. At \(a=k+1/3,k+2/3\) the residues in \(z\) are respectively \(+\sqrt3\,a/[2\pi r(a)r(L+a)]\) and its negative at the second point. To the right put \(z=L+a\), which gives \(\tan(\pi(L+a))=-\cot(\pi a)\) and \(1/r(-a)=r(a)\tan(3\pi a)/(3a)\). The surviving poles are at \(a=k+1/6,k+5/6\), with residues \(+\sqrt3\,r(a)r(L+a)/(18\pi a)\) and its negative at the second point. These signs follow from the residues \(1/(3\pi)\) of \(\cot(3\pi a)\), \(-1/(3\pi)\) of \(\tan(3\pi a)\), and the coordinate reversal on the left.
+
+On rectangles as in \S{}3.1 with \(n\) replaced by \(L\), the ratio asymptotic and reflection give \(F=O(1)\), and the boundary integral tends to zero. The weighted exterior residues are \(O(a^{-2})\) for fixed \(n\). The interior integer contribution is \(\delta_{ij}/V_i\). Thus, using the sum over \(t\) for \(S_n^2\),
+\begin{equation}
+\begin{aligned}
+ H_n^L(i,j)&=\frac{\sqrt3\,\sqrt{V_iV_j}}{18\pi}
+  \mathcal A\left[\frac{a_*(z)a_*(L+z)}{(z+i)(z+j)}\right],\\
+ H_n^R(i,j)&=\frac{\sqrt3\,\sqrt{V_iV_j}}{162\pi}
+  \mathcal B\left[\frac{q(z)r(L+z)}{(z+L-i)(z+L-j)}\right],\\
+ H_n&=H_n^L+H_n^R,\qquad a_*(z)=1/r(z),\qquad q(z)=r(z)/z,\\
+ \mathcal B(P)&=\sum_{k\ge0}[P(k+1/6)-P(k+5/6)] .
+\end{aligned}
+\end{equation}
+
+\subsection{Positive Laplace kernels}
+
+By the beta integral with the substitution \(u=e^{-v/3}\),
+\begin{equation}
+\begin{aligned}
+ a_*(x)&=\frac{B(3x+1/2,1/2)}{\sqrt\pi}
+ =\int_0^\infty e^{-xv}\frac{e^{-v/6}}{3\sqrt\pi\sqrt{1-e^{-v/3}}}\,dv,\\
+ q(x)&=\frac{3B(3x,1/2)}{\sqrt\pi}
+ =\int_0^\infty e^{-xv}\frac{1}{\sqrt\pi\sqrt{1-e^{-v/3}}}\,dv .
+\end{aligned}
+\end{equation}
+The kernels of \(\mathcal A(P)\), \(\mathcal B(P)\), and \(\mathcal B(zP(z))\) on a Laplace measure for \(P\) are respectively \(-[1/(1+2\cosh(y/3))]'\), \(\sinh(y/3)/\sinh(y/2)\), and the negative derivative of the latter, all in variable \(y\). These follow by summing the geometric series and differentiating as appropriate. Write \(D(z)=1+z+z^2\) and
+\[
+ F_L(z)=\frac{1-z^2}{D(z)^2},\qquad
+ F_R(z)=\frac{1+z}{D(z)},\qquad G_R(z)=\frac{(1-z)(1+3z+z^2)}{6D(z)^2}.
+\]
+For \(z=e^{-y/3}\), the three kernels just obtained are \(e^{-y/3}F_L(z)/3\), \(e^{-y/6}F_R(z)\), and \(e^{-y/6}G_R(z)\). In the right residue use \(r(L+x)=Lq(L+x)(1+x/L)\), so both right kernels enter. The Laplace transform products before applying these kernels are \(O(x^{-3})\) by the gamma ratio asymptotic and the two reciprocal factors. Thus the transforms at the sampled points, even with the extra factor \(x\), give absolutely convergent series. Tonelli's theorem applied to the two series separately justifies every exchange.
+
+Put \(g(x)=r(x+1/2)\), \(g_k=g(k)\), \(a_i=a_*(i)\), and \(k=n-i\) for a spin coordinate \(i\). Let \(b_L=1/3,\ b_R=1/6\), \(l_i=\sqrt{a_i g_k/g_n}\), and \(\rho_i=g_n l_i\). Define the two-component map \(\Phi_n\) from spin coordinates to \(L^1(0,\infty)\oplus L^1(0,\infty)\) by its columns
+\[
+ \Phi_n e_i=(l_i e^{-(i+1/3)s},\ \rho_i e^{-(k+2/3)s}).
+\]
+The dual map \(\Phi_n^*\) pairs with bounded functions by integration. For \(X=L,R\), put \(A_L=a_*, A_R=q\), and let \(U,V\) be independent variables drawn from the measure of \(A_X\) in (10) tilted and normalized at \(b_X,L+b_X\), respectively. Inserting the two denominator Laplace integrals into (9) yields \(H_n=\Phi_n^*T_n\Phi_n\), with \(T_n\) block diagonal from \(L^1\oplus L^1\) to \(L^\infty\oplus L^\infty\) and symmetric kernels \(K_{X,n}(s+t)\). They are
+\begin{equation}
+\begin{aligned}
+ K_{L,n}(y)&=M_L t_L\,\mathbb E F_L(e^{-(y+U+V)/3}),\\
+ K_{R,n}(y)&=M_R t_R\,\mathbb E [F_R(e^{-(y+U+V)/3})+G_R(e^{-(y+U+V)/3})/L],\\
+ t_X&=A_X(L+b_X)/A_X(L),\qquad
+ M_R=\frac{\sqrt3}{27\pi^{3/2}},\qquad M_L=M_R/2 .
+\end{aligned}
+\end{equation}
+Indeed the \(e^{-b_X(s+t)}\) parts shift the feature rates, and \(e^{-b_X(U+V)}\) yields the tilted measures. On the left use \(\sqrt{V_iV_j}=2g_n l_i l_j/\pi\), \(g_n=1/a_*(L)\), and \(a_*(1/3)=\sqrt\pi/2\). On the right use \(\sqrt{V_iV_j}=2\rho_i\rho_j/(\pi g_n)\), \(g_n=Lq(L)\), and \(q(1/6)=3\sqrt\pi\). These substitutions give both constants in (11).
+
+The tilted measures are supported on positive \(v\), so the kernels are bounded and positive for \(y\ge0\), so \(H_n\) is strictly positive entrywise. Its unit positive Perron vector \(w_n\) spans the top eigenspace. Since \(S_n\) commutes with \(H_n\), \(w_n\) is also an eigenvector of \(S_n\). The positive row zero of \(S_n\) shows that the eigenvalue \(\sigma_n\) is positive. Consequently \(\sigma_n^2=h_n+1/9\) and \(p(3n+3/2)=(1+\sigma_n)/2\).
+
+\subsection{Small cases}
+
+At \(n=0\), \(S_0=(1/2)\) and \(p(3/2)=3/4\). At \(n=1\), \(V_0=315/128\) and \(V_1=15/32\). The diagonal of \(S_1\) is \((35/128,-5/32)\) and its off-diagonal entry is \(\sqrt{V_0V_1}/3\). The quadratic formula gives \(p(9/2)=(271+5\sqrt{457})/512<3/4\), since \(25\cdot457<113^2\). The certificate below also checks this base comparison on the half-integer branch.
+
+\section{\texorpdfstring{Strict half-integer order for \(n\ge10000\)}{Strict half-integer order for n >= 10000}}
+
+\subsection{Kernel estimates and the Perron pairing}
+
+On \(0\le z\le1\), \(F_L,F_R,G_R\) decrease and have upper bounds \(1,1,1/6\), respectively. For \(G_R'\) the numerator with denominator \(6D^3\) is \(-10z-9z^2+3z^3+z^4\le0\). Under \(z=e^{-y/3}\) the Lipschitz constants in \(y\) are at most \(1/2,1/9,1\). For \(F_L\), use \(D\ge1+z,\ 1+2z\le2(1+z)\), and \(4z/(1+z)^2\le1\) in \(-zF_L'/3\). For \(F_R\), use \(D^2-3(2z^2+z^3)=(1-z)(1+3z-z^3)\ge0\). For \(G_R\), bound the absolute derivative by \(19z^2/[18(1+z)^3]\). Also \(F_R(z)\ge1-z/3\) since \(D-3z=(1-z)^2\), and the right tilt at \(b_R\) has \(\mathbb E e^{-U/3}=q(1/2)/q(1/6)=1/2\).
+
+Define \(B_n=\Phi_n\Phi_n^*\), \(f_n=\Phi_n w_n\) and \(u_n=T_n f_n\), with the integral pairing denoted by \(\langle\ ,\ \rangle\). Both functions are positive, and \(u_n\) has a bounded continuous representative in each component. Since \(B_nu_n=h_nf_n\), symmetry of \(B_n,T_n\) gives
+\begin{equation}
+\begin{aligned}
+ (h_{n+1}-h_n)\langle u_n,f_{n+1}\rangle
+ &=\langle u_n,(B_{n+1}-B_n)u_{n+1}\rangle\\
+ &\quad +h_n\langle f_n,(T_{n+1}-T_n)f_{n+1}\rangle .
+\end{aligned}
+\end{equation}
+To obtain this identity subtract the pairings of \(B_{n+1}T_{n+1}f_{n+1}\) and \(B_nT_nf_{n+1}\) with \(u_n\), and expand the product difference. All pairings are finite, and the factor multiplying \(h_{n+1}-h_n\) is positive. Indeed \(\Phi_n\) has rank at most \(n+1\), so \(\langle u,B_nv\rangle=(\Phi_n^*u)\cdot(\Phi_n^*v)\) is a finite symmetric sum for bounded \(u,v\); the \(f_n\) are finite sums of exponentials, and the kernels \(K_{X,n}\) are bounded by \(M_X(1+1/(6L))\), so the symmetry of \(T_n\) follows from Fubini's theorem.
+
+\subsection{Gamma bounds and profile amplitudes}
+
+Extend \(c(x)=\Gamma(x+1/2)/(\sqrt\pi\,\Gamma(x+1))\) and put \(d_c=-(\log c)'\). The digamma integral gives \(d_c(x)=\int_0^\infty e^{-xt}/(1+e^{t/2})\,dt\). Bounding the integrand factor between \(\tfrac12e^{-t/2}\) and \(\tfrac12e^{-t/4}\) gives
+\begin{equation}
+\begin{aligned}
+ &\frac1{2(x+1/2)}\le d_c(x)\le\frac1{2(x+1/4)},\qquad
+ |d_c'(x)|\le\frac1{2(x+1/4)^2},\\
+ &(x+1/2)^{-1/2}\le\sqrt\pi\,c(x)\le(x+1/4)^{-1/2}\qquad (x\ge0).
+\end{aligned}
+\end{equation}
+For the size bounds note that \(\sqrt{x+1/2}\,\sqrt\pi\,c(x)\) has logarithmic derivative \(1/(2(x+1/2))-d_c(x)\le0\) and \(\sqrt{x+1/4}\,\sqrt\pi\,c(x)\) has logarithmic derivative \(\ge0\); both tend to \(1\) since \(\sqrt{\pi x}\,c(x)\to1\). We have \(a_*(x)=\sqrt\pi c(3x)\), and \(g(x)=3(x+1/2)\sqrt\pi c(3x+1)\). In particular \(a_*\) decreases and \(a_*(x)\le1/\sqrt{3x}\) for \(x>0\). Substitution in (13) gives
+\begin{equation}
+\begin{aligned}
+ \sqrt{3(x+1/2)}&\le g(x)\le\sqrt{3(x+3/5)},\\
+ 0<(\log g)'(x)&\le1/[2(x+1/2)],\qquad |(\log g)''(x)|\le(x+1/2)^{-2}.
+\end{aligned}
+\end{equation}
+For the upper size bound use \((x+1/2)^2\le(x+3/5)(x+5/12)\). The logarithmic derivative is \((x+1/2)^{-1}-3d_c(3x+1)\). Its derivative is nonpositive by \(9|d_c'(3x+1)|\le1/[2(x+5/12)^2]\le1/(x+1/2)^2\). For \(x>0\), (13) also gives (the lower estimate following from (14), and the upper estimate using \((2x)^{-1}-(x+1/2)^{-1}+(2x+5/6)^{-1}=((7/6)x+5/12)/(2x(x+1/2)(2x+5/6))\)) \(0\le(2x)^{-1}-(\log g)'(x)\le1/(2x^2)\) and \(-1/(4x^2)\le d_c(x)-(2x)^{-1}\le0\).
+
+We next bound \(\sigma_n\) from above. From \(25/8<\pi<22/7\) we have \(1/100<M_R<1/80\), \(7/4<a_0<9/5\), and \(g_0=3\sqrt\pi/4<27/20\). Put \(P_i=l_i/(i+1/3)\), \(Q_i=\rho_i/(k+2/3)\). In view of \(t_X\le1\), (11) bounds \(H_n\) entrywise by \(M_L PP^T+(101/100)M_R QQ^T\). This bounds the Rayleigh quotient on \(w_n>0\). Its nonzero eigenvalues are those of the two-vector Gram of the vectors \(\sqrt{M_L}P,\sqrt{(101/100)M_R}Q\).
+
+We have \(\|P\|^2\le 9a_0+3^{-1/2}\sum_{i\ge1}i^{-5/2}<18\). For \(Q\) write \(\|Q\|^2=\sum_{k=0}^n g_n a_{n-k}F_k^0\), \(F_k^0=g_k/(k+2/3)^2\). Bounds (14) give \(F_0^0<31/10,\ F_k^0\le\sqrt3 k^{-3/2}\) for \(k\ge1\), and hence \(\sum_k F_k^0<17/2\). For \(k\le\lfloor n/2\rfloor\), \(g_n a_{n-k}\le\sqrt{(n+3/5)/(n-k)}\le1+(k+1)/n\), by squaring. This part contributes at most \(17/2+(17/2+4\sqrt n)/n\) using \(\sum_{k\le n/2} k F_k^0\le4\sqrt n\). For the other part use \(g_n\le2\sqrt n\), \(F_k^0\le2(n/2)^{-3/2}\) and \(\sum_{i\le(n+1)/2}a_i\le\sqrt n\). The last bound follows from \(a_0<2\), \(a_i\le(3i)^{-1/2}\), and the integral bound on \(\sum i^{-1/2}\), for \(n\ge10000\). It holds also with \(a_i\) replaced by \(\gamma_0 c_i\), where \(\gamma_0=\sqrt{\pi/3}\), using (13). The other part thus contributes at most \(12/\sqrt n\), and \(\|Q\|^2<9\).
+
+For \(\langle P,Q\rangle\) the summands are \([a_i/(i+1/3)][g_k/(k+2/3)]\). For \(i\le\lfloor n/2\rfloor\) the factors $a_i/(i+1/3)$ sum to at most \(36/5\) and the second factors are bounded by \(3/\sqrt n\), using (13)–(14) and the integral bound on \(\sum_{i\ge1} i^{-3/2}\). For \(i>\lfloor n/2\rfloor\) the factor $a_i/(i+1/3)$ is at most \(2n^{-3/2}\) and the second factors sum to at most \(3+4\sqrt n\le5\sqrt n\). Thus \(\langle P,Q\rangle\le22/\sqrt n+10/n<1/4\). The two-vector Gram has diagonal entries at most \(18/160\) and \((101/100)9/80\), and off-diagonal entry below \(1/400\). The maximum row sum is \(<5/36\), so \(h_n<5/36\) and \(\sigma_n<1/2\).
+
+Write \(\mathcal L_n=\int_0^\infty e^{-s/3}u_{n,L}(s)\,ds\), \(\mathcal R_n=u_{n,R}(0)\), and \(m_{X,n}=\int_0^\infty f_{n,X}(s)\,ds\). From the digamma representation,
+\[
+ -(\log A_X)'(x)=\int_0^\infty
+    \frac{e^{-xt}e^{-s_Xt}}{1+e^{-t/6}}\,dt,
+ \qquad s_L=1/6,\quad s_R=0.
+\]
+Hence \(0\le-(\log A_X)'(x)\le1/x\), \(0\le(\log A_X)''(x)\le1/x^2\), and \(99/100\le t_X\le1\). The kernel estimates give
+\begin{equation}
+ \mathcal L_n\ge(99/100)M_L m_{L,n},\qquad
+ (4/5)M_R m_{R,n}\le\mathcal R_n\le(101/100)M_R m_{R,n}.
+\end{equation}
+For the left bound use \(\int_0^\infty e^{-s/3}F_L(e^{-s/3})\,ds=1\), obtained from the derivative of \(z/D(z)\). For the right lower bound use \(F_R(z)\ge1-z/3\) and \(\mathbb E e^{-U/3}=1/2\), giving \((5/6)t_R\ge4/5\). Both profiles \(u_{n,X}\) are nondecreasing. Normalized by \(\mathcal R_n\), the right profile has value one at zero and Lipschitz constant at most \((1/9+1/L)/(5/6)<1/6\).
+
+Let \(w_0=w_n(0)\). Row zero of \(S_n w_n=\sigma_n w_n\) gives
+\[
+ \sigma_n w_0=\frac{\sqrt{a_0}}{3\pi}\sum_{i=0}^n\frac{\rho_i w_n(i)}{k+1/2},\qquad
+ \frac{3}{4}\frac{3\pi\sigma_n w_0}{\sqrt{a_0}}
+ \le m_{R,n}\le\frac{3\pi\sigma_n w_0}{\sqrt{a_0}} .
+\]
+Row zero of \(H_nw_n=h_nw_n\) gives
+\[
+ \frac{\mathcal L_n}{\mathcal R_n}
+ =\frac{h_nw_0}{\sqrt{a_0}\,\mathcal R_n}
+  -g_n\int_0^\infty e^{-(n+2/3)s}\frac{u_{n,R}(s)}{\mathcal R_n}\,ds .
+\]
+The integral is at most \((n+2/3)^{-1}+(n+2/3)^{-2}/6\le1/n\). Also \(1/10<3\pi M_R<1/9\), and \(65/576\le h_n/\sigma_n=\sigma_n-1/(9\sigma_n)\le5/18\), using \(\sigma_n\ge\sqrt{5/32}\) from (8) and \(\sigma_n\le1/2\). Therefore (15) bounds the leading term between \((65/576)9(100/101)>1\) and \((5/18)(5/3)10<5\). The subtracted term is between zero and \(2/\sqrt n\). We conclude
+\begin{equation}
+ 3/4\le\mathcal L_n/\mathcal R_n\le5 .
+\end{equation}
+
+\subsection{Adjacent differences of the feature products}
+
+For either input \(u=u_n,u_{n+1}\), use the normalized evaluations
+\[
+ P_u(x)=\frac{\int_0^\infty e^{-(x+1/3)s}u_L(s)\,ds}{\mathcal L},\qquad
+ Q_u(x)=\frac{\int_0^\infty e^{-(x+2/3)s}u_R(s)\,ds}{\mathcal R},
+\]
+where \(\mathcal L,\mathcal R\) refer to that input. Keep the two inputs fixed in all adjacent kernel comparisons. The rate times the Laplace transform equals the expected value of the nondecreasing profile at \(E/r\), with \(E\) a rate-one exponential variable and \(r\) the transform rate. This expectation is nonincreasing in \(r\). Thus \(P_u(0)=1\), \(P_u(x)\le1/[3(x+1/3)]\), and \(P_u\) decreases. Put \(y=x+2/3\). From \(0\le u_R(s)/\mathcal R-1\le s/6\) and the same rate monotonicity,
+\begin{equation}
+\begin{aligned}
+ Q_u(x)&=y^{-1}+\epsilon(x),\qquad 0\le\epsilon(x)\le 1/(6y^2),\\
+ -1/(3y^3)&\le\epsilon'(x)\le0,\qquad
+ -1/(3y^2)\le(\log Q_u)'(x)+1/y\le0 .
+\end{aligned}
+\end{equation}
+The lower logarithmic bound uses \(\epsilon'(x)\ge-1/(3y^3)\) and \(Q_u(x)\ge y^{-1}\) in \((\epsilon'+\epsilon/y)/Q_u\). In particular \(Q_u(x)\le1/x\) for \(x>0\).
+
+In each convolution \(i+k=n\), split at \(i\le m=\lfloor n/2\rfloor\) and \(k<n-m\). Hold \(i\) fixed in the part with $i\le m$ and \(k\) fixed in the second when passing to \(n+1\), and add the new term \((m+1,n-m)\). Either order of choosing the indices works.
+
+For the left-left block, divide by \(\mathcal L_n\mathcal L_{n+1}\). The resulting sequence is \(\sum_{i+k=n} J_i g_k/g_n\), with \(J_i=a_i P_{u_n}(i)P_{u_{n+1}}(i)\). On the part with $i\le m$, for \(x\in[n,n+1]\) the derivative of \(g(x-i)/g(x)\) has magnitude at most \(4i/n^2\), by (14) and \(g(x-i)\le g(x)\). Its sum weighted by \(J_i\) is at most \(4/(3\sqrt3)n^{-2}\), using \(J_i\le i^{-5/2}/(9\sqrt3)\) for \(i\ge1\) and \(\sum_{i\ge1}i^{-3/2}\le3\). On the second part the terms decrease because \(J_i\) decreases and \(g\) increases. The new term is at most \((n/2)^{-5/2}/(9\sqrt3)\). The normalized adjacent increase is at most \(n^{-2}\).
+
+For either mixed block, divide by the corresponding \(\mathcal L\mathcal R\) product. The sequence is \(\sum_{i+k=n}A_iY_k\), with \(A_i=a_i P_u(i)\) and \(Y_k=g_k Q_v(k)\) for the two inputs in the appropriate order. Both sequences decrease by (14), (17) and the bound on \(P_u\). For \(n\le x\le n+1\),
+\[
+ -Y'(x)\ge
+ \left(\frac1{x+2/3}-\frac1{2(x+1/2)}\right)
+ \frac{\sqrt{3(x+1/2)}}{x+2/3}
+ \ge\frac{4}{5n^{3/2}} .
+\]
+For the second inequality, the preceding expression is at least \((\sqrt3/2)n/(n+2)^{5/2}\), and \((1+2/n)^{-5/2}\ge1-6/n\). Keep the decrease of the \(i=0\) term, with \(A_0=a_0>7/4\). The new term is at most \((n/2)^{-3/2}2(n/2)^{-1/2}/(3\sqrt3)<2n^{-2}\). Each normalized mixed increase is therefore at most \(-7/(5n^{3/2})+2/n^2\).
+
+For the right-right block divide by \(\mathcal R_n\mathcal R_{n+1}\). The sequence is \(g_n(a*F)_n\), where \(a=(a_i)_i\), \(*\) is convolution on nonnegative integers, and \(F(x)=g(x)Q_{u_n}(x)Q_{u_{n+1}}(x)\). Put
+\[
+ d_0=0,\quad d_k=c_{k-1}-c_k=\frac{c_k}{2k-1}\ (k\ge1),\qquad
+ C=2\sqrt{3\pi},\quad Z(x)=a_*(x)-\gamma_0c(x),\quad E=F-Cd .
+\]
+The generating functions of \(c,d\) are \((1-z)^{-1/2}\) and \(1-\sqrt{1-z}\). They give \((c*d)_n=c_n\) for \(n\ge1\), so
+\begin{equation}
+ g_n(a*F)_n=C\gamma_0g_n c_n+\gamma_0 g_n(c*E)_n+g_n(Z*F)_n .
+\end{equation}
+For real \(x\ge1\) use \(d(x)=c(x)/(2x-1)\). The required bounds are
+\begin{equation}
+ |E_0|\le5,\qquad |E(x)|\le(41/10)x^{-5/2}\ (x\ge1),\qquad
+ |E'(x)|\le12x^{-7/2}\ (x\ge2).
+\end{equation}
+Indeed, \(Q_u(0)\le15/8\), so \(E_0=F(0)<5\). In units of \(\sqrt3 x^{-3/2}\), \(F\) is between \(1-4/(3x)\) and \(1+3/(10x)\) by (14), (17) and \((1+t)^{-2}\ge1-2t\). In the same units \(Cd\) is between \(1\) and \(1+1/x\) by (13), using \((1+1/(2x))^{-1/2}\ge1-1/(2x)\). Hence \(-7/(3x)\le E/(\sqrt3x^{-3/2})\le3/(10x)\), so \(|E(x)|\le(7\sqrt3/3)x^{-5/2}<(41/10)x^{-5/2}\). The logarithmic derivatives of \(F\) and \(Cd\) differ from \(-3/(2x)\) by at most \(11/(6x^2)\) and \(2/(3x^2)\) for \(x\ge2\). For \(F\), use (14), (17) and the opposite signs of the shift from \(x\) to \(x+2/3\) and the logarithmic correction in (17), which give \(|(\log Q_u)' +1/x|\le2/(3x^2)\). For \(Cd\), the two errors likewise have opposite signs, with \(0\le (2x)^{-1}-d_c(x)\le1/(4x^2)\) and \(0\le(x-1/2)^{-1}-x^{-1}\le2/(3x^2)\). Hence \(|E'|\le3|E|/(2x)+(11/6)F/x^2+(2/3)Cd/x^2\). The upper ratios of \(F,Cd\) for \(x\ge2\) can be taken as \(23/20,4/3\), the second from \(1/(1-1/(2x))\le4/3\). These numbers give \(|E'(x)|\le x^{-7/2}\bigl[\tfrac{3}{2}\cdot\tfrac{41}{10}+\sqrt3\bigl(\tfrac{11}{6}\cdot\tfrac{23}{20}+\tfrac23\cdot\tfrac43\bigr)\bigr]<11.4\,x^{-7/2}\), which is the derivative bound in (19).
+
+The leading term of (18) changes by at most \((21/4)n^{-2}\), since \(|(\log(gc))'|\le1/(2x^2)\), \(\gamma_0g(x)c(x)\le3/2\) for \(x\ge n\), and \(C<7\).
+
+For the second term use \(k\) as the index of \(E\) and keep it fixed for \(k\le\lfloor n/2\rfloor\). There \(\gamma_0g(x)c(x-k)\le3/2\) by (13)–(14), while its logarithmic derivative is bounded in magnitude by
+\[
+ \frac{k}{2x(x-k)}+\max\{1/(2x^2),1/[4(x-k)^2]\}\le(k+1)/n^2 .
+\]
+Using \(\sum_{k\ge1}k^{-5/2}\le5/3\), \(\sum_{k\ge1}k^{-3/2}\le3\), and (19), the change over this part is at most \((3/2)(5+(41/10)(5/3+3))n^{-2}=(181/5)n^{-2}\). On the other part keep the index \(i\) of \(c\) fixed. For \(x\in[n,n+1]\), \(g(x)\le2\sqrt n\), \(x-i\ge n/2\), and the product rule with (14), (19) gives \(|\partial_x[g(x)E(x-i)]|\le314n^{-3}\). Since \(\sum_{i\le(n+1)/2}\gamma_0 c_i\le\sqrt n\), this part contributes at most \(314 n^{-5/2}\). The new term is at most \(37n^{-5/2}\) by (19) and \(\gamma_0 g_{n+1}c_{n-m}\le3/2\).
+
+For the third term, \(Z(x)\ge0\) since \(\sqrt{x}c(x)\) increases by (13), with \(Z(0)>0\). By subtracting the lower bound \(1/\sqrt{3(x+1/2)}\) for \(\gamma_0c(x)\) from the upper bound \(1/\sqrt{3x}\) for \(a_*(x)\), \(Z(x)\le(3/20)x^{-3/2}\) for \(x>0\). The scaled integral for \(d_c\) gives \(3d_c(3x)\ge d_c(x)\), so \(Z'(x)\le-3d_c(3x)Z(x)\). For fixed \(k\), \(g(x)Z(x-k)\) decreases, since \(3d_c(3(x-k))\ge1/[2(x-k+1/6)]\ge(\log g)'(x)\). For fixed \(i\), \(g(x)F(x-i)\) also decreases, since its logarithmic derivative is bounded above by \(1/(x-i+1/2)-2/(x-i+2/3)<0\), by (14) and (17). Thus only the new term can contribute positively. It is at most \(5n^{-5/2}\), using \(Z(x)\le(3/20)x^{-3/2}\) and \(F(x)\le2x^{-3/2}\) for \(x\ge2\). The latter follows from the upper ratio used in (19).
+
+Together the three parts of (18) bound the right-right increase by \(46n^{-2}\), since \(\sqrt n\ge100\). The comparisons apply to the two fixed inputs in (12).
+
+\subsection{Adjacent differences of the kernels}
+
+For the probability tilt at \(L+b_X\), differentiation of the expected value of a Lipschitz function \(\varphi(V)\) gives \(-\operatorname{Cov}(V,\varphi(V))\). The absolute value is bounded by \(\operatorname{Lip}(\varphi)\operatorname{Var}V\), by using an independent copy of \(V\). The variance is \((\log A_X)''(L+b_X)\le L^{-2}\), and \(|\partial_L t_X|\le b_X/L^2\). The moments involved are finite by (10). The Lipschitz bounds in \S{}5.1 and (11) give
+\begin{equation}
+ \sup_y|K_{L,n+1}(y)-K_{L,n}(y)|\le(5/6)M_Ln^{-2},\qquad
+ \sup_y|K_{R,n+1}(y)-K_{R,n}(y)|\le(1/2)M_Rn^{-2}.
+\end{equation}
+On the right the contributions in units of \(M_R/L^2\) are bounded by \(b_R(1+1/(6L))\), \(1/9+1/L\), and \(1/6\), whose sum is \(<1/2\). Use (15) and \(h_n\le5/36\) to bound the kernel term in (12) by \(n^{-2}(24\mathcal L_n\mathcal L_{n+1}+11\mathcal R_n\mathcal R_{n+1})\). Indeed the two constants can be bounded by \((5/36)(5/6)200(100/99)^2<24\) and \((5/36)(1/2)100(5/4)^2<11\).
+
+Set \(W=\mathcal L_n\mathcal R_{n+1}+\mathcal R_n\mathcal L_{n+1}>0\). The feature and kernel bounds bound the right side of (12) by
+\begin{equation}
+\begin{aligned}
+ &\frac{30\mathcal L_n\mathcal L_{n+1}
+ +65\mathcal R_n\mathcal R_{n+1}+(2-7\sqrt n/5)W}{n^2}\\
+ &\hspace{12mm}\le \frac{W}{n^2}\left(75+\frac{130}{3}+2-\frac75\sqrt n\right)
+ \le-\frac{59W}{3n^2}.
+\end{aligned}
+\end{equation}
+Here (16) implies \(\mathcal L_n\mathcal L_{n+1}/W\le5/2\) and \(\mathcal R_n\mathcal R_{n+1}/W\le2/3\). As the left pairing in (12) is positive, \(h_{n+1}<h_n\) and \(p(3n+9/2)<p(3n+3/2)\) for every \(n\ge10000\).
+
+\section{\texorpdfstring{Exact certification for \(0\le n<10000\)}{Exact certification for 0 <= n < 10000}}
+
+The tail starts at \(n=10000\), so the finite computation needs brackets for \(\sigma_n\), \(n=0,\ldots,10000\). Put \(D_n=\operatorname{diag}(\sqrt{V_i})\) and \(U_n=D_n^{-1}S_nD_n\). Its rational entries are \(U_n(i,j)=V_j/[6(n-i-j)+3]\). Since \(S_n\) is symmetric and \(S_nw_n=\sigma_nw_n\) with \(w_n>0\) (Section~4.2), the positive row vector \((D_n w_n)^T\) satisfies \((D_nw_n)^TU_n=\sigma_n(D_nw_n)^T\).
+
+\begin{lemma}\label{lem:enclosure}
+For every entrywise positive vector \(x\),
+\begin{equation}
+ \min_i\frac{(U_nx)_i}{x_i}\le \sigma_n\le
+ \max_i\frac{(U_nx)_i}{x_i}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Put \(\omega_i=(D_nw_n)_ix_i>0\). Then \(\sum_i\omega_i\,(U_nx)_i/x_i=(D_nw_n)^TU_nx=\sigma_n\sum_i\omega_i\), so \(\sigma_n\) is a weighted average of the component ratios. No sign condition on the entries of \(U_n\) is needed.
+\end{proof}
+
+Use \(Q=2^{96}\) and \(T=10^{14}\). Set \(\widehat c_0=Q\), \(\widehat c_m=\lfloor(2m-1)\widehat c_{m-1}/(2m)\rfloor\). Induction gives \(0\le c_m-\widehat c_m/Q\le m/Q\). Define
+\[
+ \widehat V_j=\left\lfloor
+ \frac{(6(n-j)+3)\widehat c_{3j}\widehat c_{3(n-j)+1}}{Q}
+ \right\rfloor,\qquad K_d=\left\lfloor \frac Q{6d+3}\right\rfloor .
+\]
+With \(W_0=6n+3\) the weight error is at most \([1+W_0(3n+1)]/Q\), by bounding the product error of two factors in \([0,1]\) by the sum of their errors and allowing one unit for the floor. The signed reciprocal has magnitude at most \(1/3\), its rounding error is at most \(1/Q\) for either sign, and \(\widehat V_j/Q\le W_0\). Thus \(K_{n-i-j}\widehat V_j/Q^2\) approximates \(U_n(i,j)\) with entrywise error at most \(E/Q\), \(E=1+W_0(3n+2)\). The coefficient \(N_i\) of degree \(2n-i\) in
+\[
+ \left(\sum_{d=-n}^n K_d z^{d+n}\right)
+ \left(\sum_{j=0}^n\widehat V_j x_j z^j\right)
+\]
+therefore gives \(|Q^2(U_nx)_i-N_i|\le QE\sum_j x_j\). Divide the two integer endpoints by \(Q^2x_i\), round outward to denominator \(T\), and use (22). If the resulting \(\sigma_n\) bracket is \([\ell_n/T,u_n/T]\), the score bracket is \([(T+\ell_n)/(2T),(T+u_n)/(2T)]\), by \(p(3n+3/2)=(1+\sigma_n)/2\).
+
+\begin{proposition}\label{prop:prefix}
+For every \(0\le n<10000\), \(p(3n+3/2)-p(3n+9/2)\ge 4023831/(2\cdot10^{14})>2\cdot10^{-8}\). For the archived certificate, the smallest certified lower bound \((\ell_n-u_{n+1})/(2T)\) is \(4023831/(2\cdot10^{14})\), occurring at \(n=9999\).
+\end{proposition}
+
+\begin{proof}[Computational proof]
+The complete finite certificate consists, for each \(0\le n\le10000\), of a positive integer vector \(x^{(n)}\in\mathbb Z_{>0}^{n+1}\) (entries below \(2^{51}\)) and the bracket \([\ell_n,u_n]\) obtained from it by the procedure above. If the witness streams are omitted from a distribution, they must be regenerated by running \texttt{./run\_all.sh --fresh} in \texttt{anc/} before replay. The replay recomputes every \(N_i\) with exact integer polynomial multiplication (FLINT \cite{FLINT} through python-flint), recomputes every bracket, and checks \(\ell_n>u_{n+1}\) for all \(0\le n<10000\). The smallest value of \(\ell_n-u_{n+1}\) is \(4023831\), at \(n=9999\); the score gap is at least \((\ell_n-u_{n+1})/(2T)\). The trial vectors are produced by a floating-point Lanczos iteration; they enter only as data, and every decision uses integer arithmetic. As an independent check with different arithmetic, a second program recomputes the component ratios \((U_nx^{(n)})_i/x^{(n)}_i\) from the exact definition of \(V_j\) in Arb ball arithmetic \cite{Arb} at \(192\)-bit precision and confirms \(\min_i\) of the lower endpoints at \(n\) exceeds \(\max_i\) of the upper endpoints at \(n+1\) for every \(0\le n<10000\); its smallest certified score gap is \(2.0119\cdot10^{-8}\), again at \(n=9999\). For \(0\le n\le24\) the integer convolution and the exact rational component ratios were also compared directly.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Section~3 proves \(p(3n)<p(3n+3)\) for every \(n\ge0\). Proposition~\ref{prop:prefix} and (21) prove \(p(3n+3/2)>p(3n+9/2)\) for every \(n\ge0\). Transitivity gives (1).
+\end{proof}
+
+\section{Remarks and open problems}
+
+\begin{remark}[Limits]
+Both branches are monotone and bounded, hence convergent. If, as stated in \cite[\S II.6]{ZawScarani25}, both converge to the harmonic-oscillator score \(\mathbf P_3^\infty\), Theorem~\ref{thm:main} gives \(p(3n)<\mathbf P_3^\infty<p(3m+3/2)\) for all \(n,m\ge0\), so the finite spin scores bracket \(\mathbf P_3^\infty\) from both sides. We do not reprove the identification of the limit here.
+\end{remark}
+
+\begin{remark}[Quantitative gaps]
+The proof gives explicit lower bounds for the adjacent half-integer gaps: the integers \(\ell_n-u_{n+1}\) for \(n<10000\), and \(h_n-h_{n+1}\ge 59W/(3n^2\langle u_n,f_{n+1}\rangle)\) for \(n\ge10000\) by (12) and (21). The integer argument is purely qualitative. Sharp uniform constants are open.
+\end{remark}
+
+\begin{remark}[Continuous length]
+A possible approach to a proof without a finite computation is to construct a specified beta-moment interpolation of the half-integer scores and prove that it decreases for every real length \(s\ge0\). Neither the construction nor a global derivative-sign proof is supplied here, and this proposed approach is not used in Theorem~\ref{thm:main}.
+\end{remark}
+
+\begin{remark}[Other residue classes]
+Equation (35) of \cite{ZawScarani25} concerns the classes \(j\equiv0\) and \(j\equiv3/2\) modulo \(3\). The remaining four classes \(j=3n+r/2\), \(r\in\{1,2,4,5\}\), are not treated here.
+\end{remark}
+
+\section{Ancillary files and reproducibility}
+
+The directory \texttt{anc/} accompanying this paper contains:
+\begin{itemize}
+\item \texttt{scripts/codex\_spin\_round7.py} and \texttt{scripts/codex\_spin\_prefix\_certificate.py}: generation, storage and exact integer replay of the finite certificate of Section~6 (\(\approx\)2 minutes generation and 2 minutes replay on one core);
+\item \texttt{scripts/check\_prefix\_arb.py}: the independent Arb replay of Proposition~\ref{prop:prefix};
+\item \texttt{scripts/check\_analytic.py}: exact, symbolic and high-precision checks of Lemma~\ref{lem:blocks}, the competing-residue factorization, identity (3), Lemma~\ref{lem:rightgram}, the integer residue identity (5) and comparison identity (6), the row-zero bound (8), the small cases, the exterior-residue identity (9), the Laplace and kernel identities (10)--(11), and the kernel and arithmetic inequalities of Section~5;
+\item \texttt{scripts/codex\_spin\_round3.py} and \texttt{scripts/codex\_spin\_round8.py}: exact rational checks of the integer folded entries and residue-series enclosures, and of the rational constants of Section~5; the latter also takes one ordered pair of distinct two-block input profiles and, at each of \(n=10000,10001,16384\), computes an outward upper bound for each of the four block differences of Section~5.3 (a spot check; the uniform bounds follow from the analytic proof);
+\item \texttt{lean/codex\_spin\_round9.lean}: a Lean~4/Mathlib formalization, from stated hypotheses, of the weighted-average enclosure (Lemma~\ref{lem:enclosure}), the diagonal-similarity transfer of the eigenvector, and arithmetic steps of a quantitative gap bound not used here. The working record reports a successful check with Lean~4.36.0 on 27 November 2026. As recorded in \texttt{anc/README.md}, the standalone runner has no project-local Mathlib environment, and a separate offline check with Lean~4.36.0 and an existing Mathlib build is reported to have passed. The spin reduction, the analytic estimates and the finite computation are outside its scope;
+\item \texttt{run\_all.sh}, \texttt{outputs/} (logs of the release run on 30 November 2026), \texttt{README.md} and \texttt{SHA256SUMS}.
+\end{itemize}
+Numerical items in \texttt{check\_analytic.py} are labelled as such and serve only as consistency checks; the proofs do not rely on them.
+
+\section*{Literature search}
+
+A search on 27 November 2026 used the title and arXiv identifier of \cite{ZawScarani25} together with ``spin precession'', ``monotonicity'', ``conjecture'', ``Eq.~(35)'' and ``proof'', with queries restricted to arXiv, GitHub, Zenodo, OpenReview, Preprints.org, ResearchGate and Google Scholar, and checked the citing works listed by OpenAlex and Semantic Scholar and the authors' publication lists. The journal version of \cite{ZawScarani25} still states Eq.~(35) as a conjecture. The related works found address a theory-independent maximal score \cite{ZawWeilenmannScarani24}, quantum backflow \cite{arXiv250513184}, harmonic-oscillator dynamics \cite{arXiv250903166}, superpositions of Gaussian states \cite{arXiv260821217}, and a separable-state bound for spin tensor products; none contains a proof of Eq.~(35). The doctoral thesis by L. H. Zaw (coauthor of \cite{ZawScarani25}) was not consulted in full text. To the best of our knowledge, based on this search, Theorem~\ref{thm:main} has not been proved before; the search was not exhaustive.
+
+\section*{AI-use statement}
+
+The proofs, computations and this manuscript were developed with substantial assistance from AI tools. OpenAI Codex (GPT-6.2 models) drafted proof steps and verification code in iterative rounds; each round was audited by a separate GPT-6.2 model instance acting as referee. OpenAI ChatGPT (GPT-6 Pro) served as an additional AI referee for the integer argument and the half-integer tail. Anthropic Claude Code (Claude Opus 5.5) coordinated the rounds, assembled this release, re-derived the reduction and the main analytic identities, wrote the independent checks in \texttt{check\_analytic.py} and \texttt{check\_prefix\_arb.py}, reran all ancillary computations, and edited the manuscript. OpenAI ChatGPT (GPT-6 Pro) also assisted with literature checks, and DeepSeek applied agreed referee edits. There has been no human peer review. The author is responsible for the content.
+
+\begin{thebibliography}{99}
+\bibitem{ZawScarani25} L. H. Zaw and V. Scarani, \emph{All three-angle variants of Tsirelson's precession protocol, and improved bounds for wedge integrals of Wigner functions}, npj Quantum Inf.\ \textbf{11}, 152 (2025); arXiv:2411.03132.
+\bibitem{Tsirelson06} B. Tsirelson, \emph{How often is the coordinate of a harmonic oscillator positive?}, arXiv:quant-ph/0611147 (2006).
+\bibitem{ZawAwLasmarScarani22}
+L. H. Zaw, C. C. Aw, Z. Lasmar and V. Scarani,
+\emph{Detecting quantumness in uniform precessions},
+Phys. Rev. A \textbf{106}, 032222 (2022);
+arXiv:2204.10498.
+\bibitem{ZawWeilenmannScarani24}
+L. H. Zaw, M. Weilenmann and V. Scarani,
+\emph{Tsirelson's inequality for the precession protocol is maximally
+violated by quantum theory},
+Phys. Rev. Lett. \textbf{134}, 190201 (2025);
+arXiv:2401.16147.
+\bibitem{arXiv250513184}
+C. J. Fewster and H. J. Kirk-Karakaya,
+\emph{Repeated quantum backflow and overflow},
+Proc. R. Soc. A \textbf{481}, 20250577 (2025);
+arXiv:2505.13184.
+\bibitem{arXiv250903166}
+A. Garg, J. J. Halliwell and T. Venkataraman,
+\emph{Assessing the dynamical assumptions in Tsirelson inequality
+tests of nonclassicality in harmonic oscillators},
+Phys. Rev. A \textbf{113}, 052447 (2026);
+arXiv:2509.03166.
+\bibitem{arXiv260821217}
+Y. Zhang,
+\emph{Probing quantumness of superpositions of Gaussian states
+via Tsirelson probability},
+arXiv:2608.21217 (2026).
+\bibitem{DLMF} NIST Digital Library of Mathematical Functions, Chapter 5 (Gamma function), \url{https://dlmf.nist.gov/5}.
+\bibitem{HornJohnson} R. A. Horn and C. R. Johnson, \emph{Matrix Analysis}, 2nd ed., Cambridge University Press (2013), Chapter 8.
+\bibitem{Arb} F. Johansson, \emph{Arb: efficient arbitrary-precision midpoint-radius interval arithmetic}, IEEE Trans.\ Comput.\ \textbf{66}, 1281--1292 (2017).
+\bibitem{FLINT} The FLINT team, \emph{FLINT: Fast Library for Number Theory}, \url{https://flintlib.org}; python-flint 0.9.0.
+\end{thebibliography}
+\end{document}

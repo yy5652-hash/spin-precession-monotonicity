@@ -1,0 +1,52 @@
+replayed through n=0
+replayed through n=2000
+replayed through n=4000
+replayed through n=6000
+replayed through n=8000
+replayed through n=10000
+{
+  "pairs_checked": 10000,
+  "minimum_score_gap_lower_bound": "2.01191613229e-8",
+  "minimum_score_gap_index": 9999,
+  "sigma_brackets_sample": {
+    "0": [
+      "0.50000000000000000000",
+      "0.50000000000000000000"
+    ],
+    "1": [
+      "0.47612418606312375408",
+      "0.47612418606312411284"
+    ],
+    "2": [
+      "0.46541139843586059620",
+      "0.46541139843586074009"
+    ],
+    "10": [
+      "0.44293850104440403560",
+      "0.44293850104440727951"
+    ],
+    "100": [
+      "0.42672221822824781995",
+      "0.42672221822829833692"
+    ],
+    "1000": [
+      "0.42127174300662843398",
+      "0.42127174300723195262"
+    ],
+    "9999": [
+      "0.41953359418077453790",
+      "0.41953359418818404850"
+    ],
+    "10000": [
+      "0.41953355393534956817",
+      "0.41953355394245189211"
+    ]
+  },
+  "precision_bits": 192
+}
+Ball-arithmetic minimum gap is at least the integer-certificate minimum gap.
+All 10000 adjacent half-integer comparisons 0 <= n < 10000 verified.
+
+real	2m9.171s
+user	2m7.433s
+sys	0m0.634s

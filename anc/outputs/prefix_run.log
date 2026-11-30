@@ -1,0 +1,18 @@
+Replayed 0-3333 (22.149 active s)
+Replayed 3334-6666 (60.789 active s)
+Replayed 6667-10000 (109.679 active s)
+10001 brackets, 10000 gaps; score denominator 200000000000000.
+Minimum score gap numerator 4023831 at n=9999.
+Maximum score width numerator 785 at n=9611.
+Sum of active compute seconds 192.617.
+Read 0-3333 (22.149 active s)
+Read 3334-6666 (60.789 active s)
+Read 6667-10000 (109.679 active s)
+10001 brackets, 10000 gaps; score denominator 200000000000000.
+Minimum score gap numerator 4023831 at n=9999.
+Maximum score width numerator 785 at n=9611.
+Sum of active compute seconds 192.617.
+
+real	1m36.678s
+user	1m31.079s
+sys	0m1.342s

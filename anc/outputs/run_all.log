@@ -1,0 +1,43 @@
+== versions
+3.12.15 python-flint 0.9.0 numpy 2.5.5 scipy 1.18.1 mpmath 1.3.0 sympy 1.14.0
+== 1. finite-prefix certificate: generate (if needed) and exact integer replay
+Sum of active compute seconds 192.617.
+Read 0-3333 (22.149 active s)
+Read 3334-6666 (60.789 active s)
+Read 6667-10000 (109.679 active s)
+10001 brackets, 10000 gaps; score denominator 200000000000000.
+Minimum score gap numerator 4023831 at n=9999.
+Maximum score width numerator 785 at n=9611.
+Sum of active compute seconds 192.617.
+
+real	1m36.678s
+user	1m31.079s
+sys	0m1.342s
+Regenerated prefix verifies the published range and gap bound.
+== 2. independent Arb ball-arithmetic replay of the prefix
+Ball-arithmetic minimum gap is at least the integer-certificate minimum gap.
+All 10000 adjacent half-integer comparisons 0 <= n < 10000 verified.
+
+real	2m9.171s
+user	2m7.433s
+sys	0m0.634s
+== 3. independent algebraic/analytic checks
+ALL 25 CHECKS PASSED
+== 4. inherited exact checkers (integer folded Gram; tail constants)
+Exact rational residue-series enclosures for 19 entries at n=1,...,5.
+Exact corrected referee difference identities for k=0,...,40.
+
+real	0m1.454s
+user	0m1.444s
+sys	0m0.006s
+Four outward interval convolution bounds passed at n=10000.
+Four outward interval convolution bounds passed at n=10001.
+Four outward interval convolution bounds passed at n=16384.
+
+real	0m0.730s
+user	0m0.719s
+sys	0m0.008s
+== 5. Lean
+No Lean toolchain in the project folder; lean/codex_spin_round9.lean was not checked in this run.
+== 6. checksums
+ALL STEPS COMPLETED

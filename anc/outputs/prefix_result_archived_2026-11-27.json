@@ -1,0 +1,21 @@
+{
+  "first_index": 0,
+  "last_index": 10000,
+  "bracket_count": 10001,
+  "pair_count": 10000,
+  "score_denominator": 200000000000000,
+  "minimum_score_gap_numerator": 4023831,
+  "minimum_score_gap_index": 9999,
+  "maximum_score_width_numerator": 785,
+  "maximum_score_width_index": 9611,
+  "shard_join_gaps": [
+    [
+      3333,
+      20892970
+    ],
+    [
+      6666,
+      7391232
+    ]
+  ]
+}
