@@ -2,7 +2,7 @@
 
 **Yi Yu**
 
-Zenodo: DOI to be added after the record is published.
+Zenodo: [doi:10.5281/zenodo.24696671](https://doi.org/10.5281/zenodo.24696671) (version 1.0; all versions: [doi:10.5281/zenodo.24696670](https://doi.org/10.5281/zenodo.24696670))
 
 For the equally spaced three-angle variant of Tsirelson's precession protocol on a spin-\(j\) system, Zaw and Scarani conjectured (their Eq. (35)) that the maximal score is nondecreasing along \(j=3n\) and nonincreasing along \(j=3n+3/2\). We prove both statements in strict form. The score operator is reduced exactly to three signed Cauchy matrices, one per residue of \(j-m_z\) modulo \(3\), and the residue-zero block is shown to dominate. In the integer branch a residue-theorem identity represents the folded Gram matrix as \(I/9\) plus a positive Laplace-kernel matrix, and an entrywise comparison of consecutive Gram matrices gives strict increase for every \(n\ge0\) without computation. In the half-integer branch the shifted Gram matrix is an integral operator with positive kernels. A Perron-vector pairing with explicit constants proves strict decrease for \(n\ge10000\), and a rigorous exact-arithmetic certificate covers \(0\le n<10000\). The certificate is supplied with replay code and was replayed with two different rigorous arithmetic methods (exact integers and Arb ball arithmetic).
 
